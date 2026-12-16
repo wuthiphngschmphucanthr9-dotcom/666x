@@ -300,7 +300,7 @@
                             <p class="text-xs text-gray-300 mt-0.5">ทุกการเปลี่ยนรูปปก โลโก้ สินค้า และยอดเครดิต จะส่งถึงหน้าจอลูกค้าทุกคนทันที</p>
                         </div>
                     </div>
-                    <button onclick="pushAllToCloudNow()" class="btn-spring bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl shrink-0 flex items-center gap-1.5">
+                    <button type="button" onclick="pushAllToCloudNow()" class="btn-spring bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl shrink-0 flex items-center gap-1.5">
                         <i data-lucide="cloud-upload" class="w-4 h-4"></i> ซิงค์ขึ้นคลาวด์ทันที
                     </button>
                 </div>
@@ -317,7 +317,7 @@
                     <div class="flex gap-2">
                         <input type="text" id="admin-phone-input" value="0639263897" maxlength="10"
                             class="bg-brand-dark border border-brand-border rounded-xl px-3.5 py-2 text-sm text-white font-semibold w-36 focus:outline-none focus:border-brand-purple">
-                        <button onclick="updateReceiverPhone()" class="btn-spring bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2 rounded-xl">
+                        <button type="button" onclick="updateReceiverPhone()" class="btn-spring bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2 rounded-xl">
                             บันทึกเบอร์
                         </button>
                     </div>
@@ -347,10 +347,10 @@
                                 class="w-full bg-brand-dark border border-brand-border rounded-xl px-3.5 py-2.5 text-sm text-amber-400 font-bold focus:outline-none focus:border-brand-purple">
                         </div>
                         <div class="flex items-end gap-2">
-                            <button onclick="adminSpawnMoney('add')" class="btn-spring flex-1 bg-gradient-to-r from-amber-500 to-orange-500 hover:opacity-95 text-black font-extrabold py-2.5 px-4 rounded-xl text-xs sm:text-sm shadow-lg shadow-amber-500/20 flex items-center justify-center gap-1.5">
+                            <button type="button" onclick="adminSpawnMoney('add')" class="btn-spring flex-1 bg-gradient-to-r from-amber-500 to-orange-500 hover:opacity-95 text-black font-extrabold py-2.5 px-4 rounded-xl text-xs sm:text-sm shadow-lg shadow-amber-500/20 flex items-center justify-center gap-1.5">
                                 <i data-lucide="sparkles" class="w-4 h-4"></i> เสกตังค์เพิ่ม
                             </button>
-                            <button onclick="adminSpawnMoney('set')" class="btn-spring bg-brand-dark hover:bg-white/5 border border-brand-border text-gray-300 font-semibold py-2.5 px-3 rounded-xl text-xs">
+                            <button type="button" onclick="adminSpawnMoney('set')" class="btn-spring bg-brand-dark hover:bg-white/5 border border-brand-border text-gray-300 font-semibold py-2.5 px-3 rounded-xl text-xs">
                                 ตั้งยอดทับ
                             </button>
                         </div>
@@ -358,7 +358,7 @@
                     <div id="admin-users-balance-list" class="flex flex-wrap gap-2 pt-1"></div>
                 </div>
 
-                <!-- จัดการรูปภาพปกแบนเนอร์ & รูปตกแต่ง (เลือกรูปจากคลังภาพในเครื่องได้ ลูกค้าเห็นทันที) -->
+                <!-- จัดการรูปภาพปกแบนเนอร์ & รูปตกแต่ง -->
                 <div class="bg-brand-card border border-brand-border rounded-2xl p-5 shadow-xl space-y-4">
                     <h3 class="font-bold text-white text-sm sm:text-base flex items-center gap-2">
                         <i data-lucide="image" class="text-brand-glow w-5 h-5"></i>
@@ -373,7 +373,7 @@
                                 <i data-lucide="image" class="w-4 h-4"></i> เลือกรูปโลโก้จากคลังภาพ
                                 <input type="file" accept="image/*" onchange="handleLogoGalleryUpload(this)" class="hidden">
                             </label>
-                            <button onclick="resetSiteLogo()" class="btn-spring bg-gray-800 hover:bg-gray-700 text-gray-300 text-xs font-medium px-3 py-2.5 rounded-xl">
+                            <button type="button" onclick="resetSiteLogo()" class="btn-spring bg-gray-800 hover:bg-gray-700 text-gray-300 text-xs font-medium px-3 py-2.5 rounded-xl">
                                 รีเซ็ตกลับเป็นค่าเริ่มต้น
                             </button>
                         </div>
@@ -390,7 +390,7 @@
                             <span class="text-xs text-gray-500">หรือวางลิงก์ URL:</span>
                             <input type="url" id="admin-hero-banner-input" placeholder="https://..."
                                 class="flex-1 min-w-[160px] bg-brand-dark border border-brand-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-purple">
-                            <button onclick="updateHeroBanner()" class="btn-spring bg-gray-700 hover:bg-gray-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl">
+                            <button type="button" onclick="updateHeroBanner()" class="btn-spring bg-gray-700 hover:bg-gray-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl">
                                 ใช้ลิงก์นี้
                             </button>
                         </div>
@@ -406,7 +406,7 @@
                             </label>
                             <input type="url" id="admin-promo-img-input" placeholder="หรือวางลิงก์รูปภาพ (https://...)"
                                 class="flex-1 min-w-[160px] bg-brand-dark border border-brand-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-purple">
-                            <button onclick="addPromoImage()" class="btn-spring bg-gray-700 hover:bg-gray-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl">
+                            <button type="button" onclick="addPromoImage()" class="btn-spring bg-gray-700 hover:bg-gray-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl">
                                 เพิ่มลิงก์
                             </button>
                         </div>
@@ -418,7 +418,7 @@
                 <div class="bg-brand-card border border-brand-border rounded-2xl p-5 shadow-xl space-y-4">
                     <h3 class="font-bold text-white text-sm sm:text-base flex items-center gap-2">
                         <i data-lucide="plus-square" class="text-brand-glow w-5 h-5"></i>
-                        เพิ่มสินค้าใหม่เข้าร้าน 666x (อัปเดตหน้าร้านลูกค้าทันที)
+                        เพิ่มสินค้าใหม่เข้าร้าน 666x (ตั้งราคา 0 บาทแจกฟรีได้)
                     </h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
@@ -530,7 +530,7 @@
                             <i data-lucide="package" class="text-brand-glow w-5 h-5"></i>
                             รายการสินค้าทั้งหมด (<span id="admin-item-count">0</span> รายการ)
                         </h3>
-                        <button onclick="logoutAdmin()" class="text-xs text-rose-400 hover:underline">ออกจากระบบแอดมิน</button>
+                        <button type="button" onclick="logoutAdmin()" class="text-xs text-rose-400 hover:underline">ออกจากระบบแอดมิน</button>
                     </div>
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse">
@@ -999,7 +999,6 @@
                     hasVisualChange = true;
                 }
                 if (data.usersDB && typeof data.usersDB === 'object') {
-                    // ผสานบัญชีสมาชิกให้ข้อมูลซิงค์กันทุกเครื่อง
                     usersDB = { ...usersDB, ...data.usersDB };
                 }
 
@@ -1329,7 +1328,7 @@
                 adminPromoList.innerHTML = promoImages.map((url, idx) => `
                     <div class="relative group rounded-xl overflow-hidden border border-brand-border bg-brand-dark">
                         <img src="${url}" class="w-full h-20 object-cover">
-                        <button onclick="deletePromoImage(${idx})" class="absolute top-1.5 right-1.5 bg-rose-600/90 hover:bg-rose-500 text-white p-1 rounded-lg shadow">
+                        <button type="button" onclick="deletePromoImage(${idx})" class="absolute top-1.5 right-1.5 bg-rose-600/90 hover:bg-rose-500 text-white p-1 rounded-lg shadow">
                             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                         </button>
                     </div>
@@ -1396,7 +1395,7 @@
                             : 'bg-gradient-to-r from-[#7C3AED] to-[#9333EA] hover:from-[#8B5CF6] hover:to-[#A855F7] text-white shadow-md shadow-purple-700/25'
                         }">
                         <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
-                        <span>${totalStock <= 0 ? 'สินค้าหมด' : 'ซื้อสินค้า 666x'}</span>
+                        <span>${totalStock <= 0 ? 'สินค้าหมด' : (minPrice === 0 ? 'รับสินค้าฟรี 666x' : 'ซื้อสินค้า 666x')}</span>
                         <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
                     </button>
                 </div>
@@ -1548,6 +1547,8 @@
             }
 
             document.getElementById('detail-total-price').textContent = finalTotal === 0 ? 'ฟรี (฿0)' : `฿${finalTotal}`;
+
+            const buyBtn = document.getElementById('detail-buy-btn');
             if (currentVar.stock <= 0) {
                 buyBtn.disabled = true;
                 buyBtn.className = 'w-full py-3.5 px-4 rounded-xl bg-gray-800 text-gray-500 font-bold text-sm cursor-not-allowed flex items-center justify-center gap-2';
@@ -1555,7 +1556,7 @@
             } else {
                 buyBtn.disabled = false;
                 buyBtn.className = 'btn-spring w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#9333EA] hover:from-[#8B5CF6] hover:to-[#A855F7] text-white font-bold text-sm shadow-lg shadow-purple-700/30 flex items-center justify-center gap-2';
-                buyBtn.innerHTML = `<i data-lucide="shopping-cart" class="w-4 h-4"></i><span>ซื้อสินค้า 666x</span>`;
+                buyBtn.innerHTML = `<i data-lucide="shopping-cart" class="w-4 h-4"></i><span>${finalTotal === 0 ? 'รับสินค้าฟรี 666x' : 'ซื้อสินค้า 666x'}</span>`;
             }
             lucide.createIcons();
         }
@@ -1921,7 +1922,7 @@
                                 <i data-lucide="image" class="w-3.5 h-3.5"></i> เปลี่ยนรูป
                                 <input type="file" accept="image/*" onchange="updateExistingProductImage(${item.id}, this)" class="hidden">
                             </label>
-                            <button onclick="deleteProduct(${item.id})" class="bg-rose-500/20 hover:bg-rose-500 text-rose-400 hover:text-white px-2.5 py-1.5 rounded-lg text-xs font-semibold transition inline-flex items-center gap-1">
+                            <button type="button" onclick="deleteProduct(${item.id})" class="bg-rose-500/20 hover:bg-rose-500 text-rose-400 hover:text-white px-2.5 py-1.5 rounded-lg text-xs font-semibold transition inline-flex items-center gap-1">
                                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> ลบ
                             </button>
                         </div>
@@ -2016,41 +2017,8 @@
             showToast(`เพิ่มตัวเลือก "${name}" (${price === 0 ? 'ฟรี ฿0' : '฿' + price}) เรียบร้อยแล้ว!`, 'success');
         }
 
-        async function addVariantToProduct() {
-            const productId = parseInt(document.getElementById('admin-variant-product-select').value);
-            const name = document.getElementById('new-var-name').value.trim();
-            const price = parseFloat(document.getElementById('new-var-price').value);
-            const oldPrice = parseFloat(document.getElementById('new-var-old-price').value) || 0;
-            const stock = parseInt(document.getElementById('new-var-stock').value);
-            const secret = document.getElementById('new-var-secret').value.trim();
-
-            if (!name || isNaN(price) || price < 0 || isNaN(stock) || stock <= 0 || !secret) {
-                showToast('กรุณากรอกชื่อตัวเลือก ราคา (0 ขึ้นไป) สต็อก และรหัสส่งมอบให้ครบ', 'error');
-                return;
-            }
-
-            const item = shopItems.find(i => i.id === productId);
-            if (!item) return;
-            if (!item.variants) item.variants = getProductVariants(item);
-
-            item.variants.push({ name, price, oldPrice, stock, secret });
-            item.price = Math.min(...item.variants.map(v => v.price));
-            item.stock = item.variants.reduce((sum, v) => sum + v.stock, 0);
-
-            renderShopItems(currentFilterType);
-            renderAdminProducts();
-            await saveState(true);
-
-            document.getElementById('new-var-name').value = '';
-            document.getElementById('new-var-price').value = '';
-            document.getElementById('new-var-old-price').value = '';
-            document.getElementById('new-var-stock').value = '';
-            document.getElementById('new-var-secret').value = '';
-            showToast(`เพิ่มตัวเลือก "${name}" เรียลไทม์เรียบร้อยแล้ว`, 'success');
-        }
-
         async function deleteProductVariant(productId, variantIdx) {
-            const item = shopItems.find(i => i.id === productId);
+            const item = shopItems.find(i => Number(i.id) === Number(productId));
             if (!item || !item.variants) return;
             if (item.variants.length <= 1) {
                 showToast('ต้องมีอย่างน้อย 1 ตัวเลือกในสินค้า', 'error');
@@ -2062,6 +2030,9 @@
 
             renderShopItems(currentFilterType);
             renderAdminProducts();
+            if (activeDetailProductId === item.id) {
+                renderProductDetailVariants();
+            }
             await saveState(true);
             showToast('ลบตัวเลือกเรียบร้อยแล้ว', 'success');
         }
