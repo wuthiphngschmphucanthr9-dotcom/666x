@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>666x - ร้านจำโปร & คีย์เกม Free Fire อัตโนมัติ 24 ชม.</title>
+    <title>666x - ร้านจำหน่ายไอเทม & ไอดีเกม Free Fire อัตโนมัติ 24 ชม.</title>
     <!-- โหลด Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- โหลดฟอนต์ Prompt -->
@@ -128,9 +128,9 @@
             <div class="flex items-center justify-between h-14 sm:h-16">
                 <!-- โลโก้ร้าน 666x (แอดมินเปลี่ยนรูปด้านซ้ายบนจากคลังภาพได้ หรือใส่ไฟล์ logo.jpg / logo.png ใน GitHub) -->
                 <div class="flex items-center gap-2.5 cursor-pointer group" onclick="switchTab('shop')">
-                    <div id="site-logo-box" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-emerald-700 via-brand-purple to-fuchsia-500 flex items-center justify-center shadow-lg shadow-purple-600/30 group-hover:scale-105 transition overflow-hidden">
-                        <span id="site-logo-fallback" class="hidden font-black text-white text-sm sm:text-base tracking-tighter">666x</span>
-                        <img id="site-logo-img" src="./logo.jpg" onerror="tryNextExt(this, 'logo', () => { this.classList.add('hidden'); document.getElementById('site-logo-fallback').classList.remove('hidden'); })" alt="666x Logo" class="w-full h-full object-cover">
+                    <div id="site-logo-box" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#061108] border border-emerald-500/40 flex items-center justify-center shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition overflow-hidden">
+                        <span id="site-logo-fallback" class="hidden font-black text-emerald-400 text-xs sm:text-sm tracking-tighter">666X</span>
+                        <img id="site-logo-img" src="./logo.jpg" onerror="tryNextExt(this, 'logo', () => { this.onerror=null; this.src=DEFAULT_666X_SVG; })" alt="666x Logo" class="w-full h-full object-cover">
                     </div>
                     <div>
                         <span class="font-bold text-lg sm:text-xl tracking-wide text-white">666<span class="text-brand-glow">x</span></span>
@@ -178,10 +178,10 @@
     <!-- เนื้อหาหลักจัดกึ่งกลางเหมือนแอปบนมือถือ -->
     <main class="flex-grow max-w-4xl w-full mx-auto px-3 sm:px-6 py-4 space-y-6">
 
-        <!-- การ์ดแบนเนอร์ปกด้านบน (รองรับทั้ง banner.jpg, banner.png, banner.jpeg ใน GitHub อัตโนมัติ) -->
+        <!-- การ์ดแบนเนอร์ปกด้านบน (รองรับทั้ง banner.jpg, banner.png และภาพกราฟิก 666X สีเขียวนีออนเริ่มต้น) -->
         <section id="hero-banner-section" class="rounded-2xl bg-brand-card border border-brand-border overflow-hidden shadow-xl animate-fade-up">
-            <div class="relative w-full h-36 sm:h-52 bg-[#071109] overflow-hidden cursor-pointer" onclick="switchTab('shop')">
-                <img id="hero-banner-img" src="./banner.jpg" onerror="tryNextExt(this, 'banner', () => { this.onerror=null; this.src='https://placehold.co/800x320/071109/22C55E?text=666X+FREE+FIRE+SHOP+24HR'; })" alt="แบนเนอร์ 666x" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+            <div class="relative w-full h-36 sm:h-52 bg-[#040B06] overflow-hidden cursor-pointer" onclick="switchTab('shop')">
+                <img id="hero-banner-img" src="./banner.jpg" onerror="tryNextExt(this, 'banner', () => { this.onerror=null; this.src=DEFAULT_666X_SVG; })" alt="แบนเนอร์ 666x" class="w-full h-full object-cover hover:scale-105 transition duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent"></div>
             </div>
             <div class="px-4 py-3 flex items-center justify-between bg-brand-card">
@@ -773,6 +773,47 @@
         let promoImages = JSON.parse(localStorage.getItem('666x_promo_images')) || [];
         let uploadedProductBase64 = '';
         let activeDetailProductId = null;
+
+        // ภาพกราฟิกปก 666X สีดำ-เขียวนีออนความคมชัดสูง (แสดงผลทันทีแม้ยังไม่ได้อัปโหลดไฟล์รูปขึ้น GitHub)
+        const DEFAULT_666X_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500">
+                <defs>
+                    <radialGradient id="bgGlow" cx="50%" cy="50%" r="60%">
+                        <stop offset="0%" stop-color="#0b3b14"/>
+                        <stop offset="55%" stop-color="#041407"/>
+                        <stop offset="100%" stop-color="#020503"/>
+                    </radialGradient>
+                    <linearGradient id="metalGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="48%" stop-color="#cbd5e1"/>
+                        <stop offset="52%" stop-color="#64748b"/>
+                        <stop offset="100%" stop-color="#f8fafc"/>
+                    </linearGradient>
+                    <linearGradient id="neonGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#86efac"/>
+                        <stop offset="45%" stop-color="#22c55e"/>
+                        <stop offset="100%" stop-color="#15803d"/>
+                    </linearGradient>
+                    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                        <feGaussianBlur stdDeviation="12" result="blur"/>
+                        <feMerge>
+                            <feMergeNode in="blur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                </defs>
+                <rect width="1200" height="500" fill="url(#bgGlow)"/>
+                <ellipse cx="600" cy="260" rx="460" ry="135" fill="none" stroke="#22c55e" stroke-width="6" opacity="0.55" transform="rotate(-10 600 260)" filter="url(#glow)"/>
+                <ellipse cx="600" cy="260" rx="420" ry="105" fill="none" stroke="#4ade80" stroke-width="2.5" opacity="0.8" transform="rotate(-10 600 260)"/>
+                <polygon points="0,0 260,0 140,95 0,95" fill="#071f0c" stroke="#22c55e" stroke-width="2" opacity="0.8"/>
+                <polygon points="1200,500 920,500 1050,390 1200,390" fill="#071f0c" stroke="#22c55e" stroke-width="2" opacity="0.8"/>
+                <g transform="skewX(-12)" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="225" text-anchor="middle">
+                    <text x="565" y="332" fill="#000000" opacity="0.85">666X</text>
+                    <text x="505" y="322" fill="url(#metalGrad)" stroke="#0f172a" stroke-width="6">666</text>
+                    <text x="825" y="322" fill="url(#neonGreen)" stroke="#dcfce7" stroke-width="3" filter="url(#glow)">X</text>
+                </g>
+            </svg>
+        `);
 
         // ฟังก์ชันลองโหลดไฟล์รูปจาก GitHub อัตโนมัติทุกนามสกุล (.jpg, .png, .jpeg, .webp)
         function tryNextExt(imgEl, baseName, fallbackFn) {
