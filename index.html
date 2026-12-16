@@ -126,11 +126,11 @@
     <nav class="sticky top-0 z-40 bg-brand-dark/90 backdrop-blur-md border-b border-brand-border">
         <div class="max-w-4xl mx-auto px-3 sm:px-6">
             <div class="flex items-center justify-between h-14 sm:h-16">
-                <!-- โลโก้ร้าน 666x (แอดมินเปลี่ยนรูปด้านซ้ายบนจากคลังภาพได้) -->
+                <!-- โลโก้ร้าน 666x (แอดมินเปลี่ยนรูปด้านซ้ายบนจากคลังภาพได้ หรือใส่ไฟล์ logo.jpg / logo.png ใน GitHub) -->
                 <div class="flex items-center gap-2.5 cursor-pointer group" onclick="switchTab('shop')">
-                    <div id="site-logo-box" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-purple-700 via-brand-purple to-fuchsia-500 flex items-center justify-center shadow-lg shadow-purple-600/30 group-hover:scale-105 transition overflow-hidden">
-                        <span id="site-logo-fallback" class="font-black text-white text-sm sm:text-base tracking-tighter">666x</span>
-                        <img id="site-logo-img" src="" alt="666x Logo" class="hidden w-full h-full object-cover">
+                    <div id="site-logo-box" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-emerald-700 via-brand-purple to-fuchsia-500 flex items-center justify-center shadow-lg shadow-purple-600/30 group-hover:scale-105 transition overflow-hidden">
+                        <span id="site-logo-fallback" class="hidden font-black text-white text-sm sm:text-base tracking-tighter">666x</span>
+                        <img id="site-logo-img" src="./logo.jpg" onerror="tryNextExt(this, 'logo', () => { this.classList.add('hidden'); document.getElementById('site-logo-fallback').classList.remove('hidden'); })" alt="666x Logo" class="w-full h-full object-cover">
                     </div>
                     <div>
                         <span class="font-bold text-lg sm:text-xl tracking-wide text-white">666<span class="text-brand-glow">x</span></span>
@@ -178,10 +178,10 @@
     <!-- เนื้อหาหลักจัดกึ่งกลางเหมือนแอปบนมือถือ -->
     <main class="flex-grow max-w-4xl w-full mx-auto px-3 sm:px-6 py-4 space-y-6">
 
-        <!-- การ์ดแบนเนอร์ปกด้านบน (เหมือนภาพตัวอย่าง: มีรูปแบนเนอร์ + แถบชื่อหมวดหมู่ด้านล่างรูป) -->
+        <!-- การ์ดแบนเนอร์ปกด้านบน (รองรับทั้ง banner.jpg, banner.png, banner.jpeg ใน GitHub อัตโนมัติ) -->
         <section id="hero-banner-section" class="rounded-2xl bg-brand-card border border-brand-border overflow-hidden shadow-xl animate-fade-up">
-            <div class="relative w-full h-36 sm:h-52 bg-[#171224] overflow-hidden cursor-pointer" onclick="switchTab('shop')">
-                <img id="hero-banner-img" src="https://placehold.co/800x320/1D1135/A855F7?text=666x+FREE+FIRE+SHOP+24HR" onerror="this.src='https://placehold.co/800x320/1D1135/A855F7?text=666x+SHOP'" alt="แบนเนอร์ 666x" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+            <div class="relative w-full h-36 sm:h-52 bg-[#071109] overflow-hidden cursor-pointer" onclick="switchTab('shop')">
+                <img id="hero-banner-img" src="./banner.jpg" onerror="tryNextExt(this, 'banner', () => { this.onerror=null; this.src='https://placehold.co/800x320/071109/22C55E?text=666X+FREE+FIRE+SHOP+24HR'; })" alt="แบนเนอร์ 666x" class="w-full h-full object-cover hover:scale-105 transition duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent"></div>
             </div>
             <div class="px-4 py-3 flex items-center justify-between bg-brand-card">
@@ -406,7 +406,7 @@
                                 <input type="file" accept="image/*" onchange="handleLogoGalleryUpload(this)" class="hidden">
                             </label>
                             <button onclick="resetSiteLogo()" class="btn-spring bg-gray-800 hover:bg-gray-700 text-gray-300 text-xs font-medium px-3 py-2.5 rounded-xl">
-                                ใช้โลโก้เริ่มต้น (666x)
+                                ดึงรูปปก & โลโก้จาก GitHub ใหม่
                             </button>
                         </div>
                     </div>
@@ -570,7 +570,7 @@
                         <table class="w-full text-left border-collapse">
                             <thead>
                                 <tr class="border-b border-brand-border text-xs text-gray-400">
-                                    <th class="py-2.5 px-3">รูป & ชื่อสินค้า</th>
+                                    <th class="py-2.5 px-3">รูปปก & ชื่อสินค้า</th>
                                     <th class="py-2.5 px-3">ราคา</th>
                                     <th class="py-2.5 px-3">คงเหลือ</th>
                                     <th class="py-2.5 px-3">ข้อมูลส่งมอบ</th>
@@ -768,16 +768,25 @@
         let usersDB = JSON.parse(localStorage.getItem('666x_users_db')) || {};
         let currentUser = localStorage.getItem('666x_current_user') || null;
         let isAdminLoggedIn = localStorage.getItem('666x_is_admin') === 'true';
-        let heroBannerUrl = localStorage.getItem('666x_hero_banner') || 'https://placehold.co/800x320/1D1135/A855F7?text=666x+FREE+FIRE+SHOP+24HR';
-        let siteLogoUrl = localStorage.getItem('666x_site_logo') || '';
+        let heroBannerUrl = localStorage.getItem('666x_hero_banner') || './banner.jpg';
+        let siteLogoUrl = localStorage.getItem('666x_site_logo') || './logo.jpg';
         let promoImages = JSON.parse(localStorage.getItem('666x_promo_images')) || [];
         let uploadedProductBase64 = '';
         let activeDetailProductId = null;
-        let selectedVariantIndex = 0;
-        let detailQuantity = 1;
-        let detailDiscountPercent = 0;
 
-        // สินค้าเริ่มต้นในร้าน 666x (มีตัวเลือกแพ็กเกจให้กดเข้าไปเลือกเหมือนในภาพตัวอย่าง)
+        // ฟังก์ชันลองโหลดไฟล์รูปจาก GitHub อัตโนมัติทุกนามสกุล (.jpg, .png, .jpeg, .webp)
+        function tryNextExt(imgEl, baseName, fallbackFn) {
+            const exts = ['.png', '.jpeg', '.webp', '.JPG', '.PNG', '.JPEG'];
+            const tried = parseInt(imgEl.dataset.triedExt || '0', 10);
+            if (tried < exts.length) {
+                imgEl.dataset.triedExt = String(tried + 1);
+                imgEl.src = `./${baseName}${exts[tried]}`;
+            } else {
+                imgEl.onerror = null;
+                if (typeof fallbackFn === 'function') fallbackFn();
+            }
+        }
+        // สินค้าเริ่มต้นในร้าน 666x (รองรับไฟล์รูปในโฟลเดอร์ GitHub: item1.jpg, item2.jpg, item3.jpg, item4.jpg และรูปสำรองอัตโนมัติ)
         const defaultShopItems = [
             {
                 id: 101,
@@ -788,7 +797,8 @@
                 stock: 480,
                 sold: 4400,
                 flashSale: true,
-                image: 'https://placehold.co/400x400/181424/A855F7?text=ZENX+FF',
+                image: './item1.jpg',
+                fallbackImage: 'https://placehold.co/400x400/181424/A855F7?text=ZENX+FF',
                 codeSample: '666X-ZENX-1HR-VIP',
                 variants: [
                     { name: '1ชม', price: 2, oldPrice: 5, stock: 471, secret: 'ZENX-1H-9912' },
@@ -811,7 +821,8 @@
                 stock: 800,
                 sold: 4240,
                 flashSale: false,
-                image: 'https://placehold.co/400x400/24111B/F43F5E?text=REZZX+MODS',
+                image: './item2.jpg',
+                fallbackImage: 'https://placehold.co/400x400/24111B/F43F5E?text=REZZX+MODS',
                 codeSample: '666X-REZZ-4410-PRO',
                 variants: [
                     { name: '1ชม', price: 4, oldPrice: 9, stock: 320, secret: 'REZZ-1H-1029' },
@@ -829,7 +840,8 @@
                 stock: 15,
                 sold: 185,
                 flashSale: true,
-                image: 'https://placehold.co/400x400/141E2E/38BDF8?text=LV.30+ID',
+                image: './item3.jpg',
+                fallbackImage: 'https://placehold.co/400x400/141E2E/38BDF8?text=LV.30+ID',
                 codeSample: 'ID: ff_666x99 / PASS: P@ss2025',
                 variants: [
                     { name: 'แพ็กเริ่มต้น LV.30', price: 120, oldPrice: 200, stock: 10, secret: 'ID: ff_666x99 / PASS: P@ss2025' },
@@ -845,7 +857,8 @@
                 stock: 25,
                 sold: 312,
                 flashSale: false,
-                image: 'https://placehold.co/400x400/221A10/F59E0B?text=EVO+GUN+CODE',
+                image: './item4.jpg',
+                fallbackImage: 'https://placehold.co/400x400/221A10/F59E0B?text=EVO+GUN+CODE',
                 codeSample: '666X-EVO9-7741-MAX',
                 variants: [
                     { name: 'สุ่มกล่อง EVO 1 โค้ด', price: 89, oldPrice: 199, stock: 25, secret: '666X-EVO9-7741-MAX' }
@@ -893,10 +906,16 @@
         }
 
         function resetSiteLogo() {
-            siteLogoUrl = '';
-            saveState();
+            siteLogoUrl = './logo.jpg';
+            heroBannerUrl = './banner.jpg';
+            localStorage.removeItem('666x_site_logo');
+            localStorage.removeItem('666x_hero_banner');
+            const logoImg = document.getElementById('site-logo-img');
+            const bannerImg = document.getElementById('hero-banner-img');
+            if (logoImg) delete logoImg.dataset.triedExt;
+            if (bannerImg) delete bannerImg.dataset.triedExt;
             renderDecorations();
-            showToast('รีเซ็ตโลโก้กลับเป็นค่าเริ่มต้นเรียบร้อย', 'success');
+            showToast('ดึงรูปปกเว็บและแบนเนอร์จาก GitHub เรียบร้อยแล้ว', 'success');
         }
 
         // ฟังก์ชันบีบอัดรูปภาพที่เลือกจากคลังภาพในเครื่องให้ขนาดเหมาะสมและโหลดเร็ว
@@ -1143,7 +1162,7 @@
         }
 
         function renderDecorations() {
-            // อัปเดตโลโก้ซ้ายบน
+            // อัปเดตโลโก้/รูปปกเว็บด้านซ้ายบน
             const logoImg = document.getElementById('site-logo-img');
             const logoFallback = document.getElementById('site-logo-fallback');
             if (siteLogoUrl) {
@@ -1155,7 +1174,8 @@
                 logoFallback.classList.remove('hidden');
             }
 
-            document.getElementById('hero-banner-img').src = heroBannerUrl;
+            const heroImg = document.getElementById('hero-banner-img');
+            heroImg.src = heroBannerUrl || './banner.jpg';
             document.getElementById('hero-item-count').textContent = shopItems.length;
 
             // แสดงแกลเลอรีรูปโปรโมชันตกแต่งหน้าร้าน
@@ -1219,7 +1239,7 @@
 
                     <!-- รูปภาพสินค้าพร้อมป้าย Flash Sale -->
                     <div onclick="openProductDetail(${item.id})" class="cursor-pointer relative w-full aspect-square rounded-xl overflow-hidden bg-brand-dark border border-brand-border/70 mb-2.5 group">
-                        <img src="${item.image || 'https://placehold.co/400x400/181424/A855F7?text=666x'}" onerror="this.src='https://placehold.co/400x400/181424/A855F7?text=666x'" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <img src="${item.image || item.fallbackImage || 'https://placehold.co/400x400/181424/A855F7?text=666x'}" onerror="tryNextExt(this, 'item${item.id - 100}', () => { this.onerror=null; this.src='${item.fallbackImage || 'https://placehold.co/400x400/181424/A855F7?text=666x'}'; })" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                         ${item.flashSale ? `
                         <div class="absolute bottom-0 left-0 bg-amber-400 text-black text-[10px] sm:text-[11px] font-extrabold px-2.5 py-0.5 rounded-tr-lg flex items-center gap-0.5 shadow">
                             <span>F⚡ash Sale</span>
@@ -1288,7 +1308,12 @@
             detailDiscountPercent = 0;
             document.getElementById('detail-coupon-input').value = '';
 
-            document.getElementById('detail-product-img').src = item.image || 'https://placehold.co/400x400/181424/A855F7?text=666x';
+            const detailImg = document.getElementById('detail-product-img');
+            detailImg.onerror = function () {
+                this.onerror = null;
+                this.src = item.fallbackImage || 'https://placehold.co/400x400/181424/A855F7?text=666x';
+            };
+            detailImg.src = item.image || item.fallbackImage || 'https://placehold.co/400x400/181424/A855F7?text=666x';
             document.getElementById('detail-product-title').textContent = item.title;
 
             renderProductDetailVariants();
@@ -1698,6 +1723,22 @@
             showToast('ลบสินค้าออกจากร้านเรียบร้อยแล้ว', 'success');
         }
 
+        // เปลี่ยนรูปปกสินค้าที่มีอยู่แล้วจากคลังภาพในเครื่อง
+        function updateExistingProductImage(id, input) {
+            const file = input.files[0];
+            if (!file) return;
+            compressImageFromGallery(file, 600, (dataUrl) => {
+                const item = shopItems.find(i => i.id === id);
+                if (!item) return;
+                item.image = dataUrl;
+                saveState();
+                renderShopItems('all');
+                renderAdminProducts();
+                showToast(`เปลี่ยนรูปปกสินค้า "${item.title}" เรียบร้อยแล้ว`, 'success');
+                input.value = '';
+            });
+        }
+
         function renderAdminProducts() {
             const tbody = document.getElementById('admin-product-list');
             const variantSelect = document.getElementById('admin-variant-product-select');
@@ -1718,7 +1759,7 @@
                 return `
                 <tr class="hover:bg-brand-dark/50 transition">
                     <td class="py-2.5 px-3 font-medium text-white flex items-center gap-2.5">
-                        <img src="${item.image || 'https://placehold.co/60x60/181424/A855F7?text=666x'}" class="w-10 h-10 rounded-lg object-cover border border-brand-border shrink-0">
+                        <img src="${item.image || item.fallbackImage || 'https://placehold.co/60x60/181424/A855F7?text=666x'}" onerror="this.onerror=null;this.src='${item.fallbackImage || 'https://placehold.co/60x60/181424/A855F7?text=666x'}'" class="w-10 h-10 rounded-lg object-cover border border-brand-border shrink-0">
                         <div>
                             <span class="block truncate max-w-[140px]">${item.title}</span>
                             <span class="text-[10px] text-purple-300">${variants.length} ตัวเลือก</span>
@@ -1728,9 +1769,15 @@
                     <td class="py-2.5 px-3 text-gray-300">${totalStock}</td>
                     <td class="py-2.5 px-3 font-mono text-xs text-emerald-400">${variants[0].secret}</td>
                     <td class="py-2.5 px-3 text-right">
-                        <button onclick="deleteProduct(${item.id})" class="bg-rose-500/20 hover:bg-rose-500 text-rose-400 hover:text-white px-2.5 py-1.5 rounded-lg text-xs font-semibold transition inline-flex items-center gap-1">
-                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> ลบ
-                        </button>
+                        <div class="inline-flex items-center gap-1.5">
+                            <label class="cursor-pointer bg-purple-500/20 hover:bg-brand-purple text-purple-300 hover:text-white px-2.5 py-1.5 rounded-lg text-xs font-semibold transition inline-flex items-center gap-1">
+                                <i data-lucide="image" class="w-3.5 h-3.5"></i> เปลี่ยนรูป
+                                <input type="file" accept="image/*" onchange="updateExistingProductImage(${item.id}, this)" class="hidden">
+                            </label>
+                            <button onclick="deleteProduct(${item.id})" class="bg-rose-500/20 hover:bg-rose-500 text-rose-400 hover:text-white px-2.5 py-1.5 rounded-lg text-xs font-semibold transition inline-flex items-center gap-1">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> ลบ
+                            </button>
+                        </div>
                     </td>
                 </tr>
             `}).join('');
