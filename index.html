@@ -451,13 +451,13 @@
                         </div>
                         <div class="grid grid-cols-3 gap-2">
                             <div>
-                                <label class="block text-xs text-gray-400 mb-1">ราคาขาย (฿)</label>
-                                <input type="number" id="new-item-price" placeholder="0" min="0"
+                                <label class="block text-xs text-gray-400 mb-1">ราคาขาย (฿) <span class="text-emerald-400">(0=ฟรี)</span></label>
+                                <input type="number" id="new-item-price" placeholder="0" min="0" step="any"
                                     class="w-full bg-brand-dark border border-brand-border rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-brand-purple">
                             </div>
                             <div>
                                 <label class="block text-xs text-gray-400 mb-1">ราคาเต็ม (ขีดฆ่า)</label>
-                                <input type="number" id="new-item-old-price" placeholder="120" min="0"
+                                <input type="number" id="new-item-old-price" placeholder="0" min="0" step="any"
                                     class="w-full bg-brand-dark border border-brand-border rounded-xl px-3 py-2.5 text-sm text-gray-300 focus:outline-none focus:border-brand-purple">
                             </div>
                             <div>
@@ -472,7 +472,7 @@
                                 class="w-full bg-brand-dark border border-brand-border rounded-xl px-3.5 py-2.5 text-sm text-emerald-400 font-mono focus:outline-none focus:border-brand-purple">
                         </div>
                     </div>
-                    <button onclick="addProduct()" class="btn-spring bg-gradient-to-r from-brand-violet to-brand-purple text-white font-bold px-6 py-3 rounded-xl text-sm shadow-lg shadow-purple-600/25 flex items-center gap-2">
+                    <button type="button" onclick="addProduct()" class="btn-spring bg-gradient-to-r from-brand-violet to-brand-purple text-white font-bold px-6 py-3 rounded-xl text-sm shadow-lg shadow-purple-600/25 flex items-center gap-2">
                         <i data-lucide="plus" class="w-4 h-4"></i> เพิ่มสินค้าลงหน้าร้าน
                     </button>
                 </div>
@@ -491,8 +491,8 @@
                         </div>
                         <div class="grid grid-cols-2 gap-2">
                             <div>
-                                <label class="block text-xs text-gray-400 mb-1">ชื่อตัวเลือก (เช่น 1ชม / 7วัน)</label>
-                                <input type="text" id="new-var-name" placeholder="เช่น 7วัน" class="w-full bg-brand-dark border border-brand-border rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-brand-purple">
+                                <label class="block text-xs text-gray-400 mb-1">ชื่อตัวเลือก (เช่น 1ชม / ฟรี)</label>
+                                <input type="text" id="new-var-name" placeholder="เช่น 7วัน หรือ ทดลองฟรี" class="w-full bg-brand-dark border border-brand-border rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-brand-purple">
                             </div>
                             <div>
                                 <label class="block text-xs text-gray-400 mb-1">สต็อก (ชิ้น)</label>
@@ -501,19 +501,19 @@
                         </div>
                         <div class="grid grid-cols-2 gap-2">
                             <div>
-                                <label class="block text-xs text-gray-400 mb-1">ราคาขาย (฿)</label>
-                                <input type="number" id="new-var-price" placeholder="0" min="0" class="w-full bg-brand-dark border border-brand-border rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-brand-purple">
+                                <label class="block text-xs text-gray-400 mb-1">ราคาขาย (฿) <span class="text-emerald-400">(0=ฟรี)</span></label>
+                                <input type="number" id="new-var-price" placeholder="0" min="0" step="any" class="w-full bg-brand-dark border border-brand-border rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-brand-purple">
                             </div>
                             <div>
                                 <label class="block text-xs text-gray-400 mb-1">ราคาเต็มขีดฆ่า (฿)</label>
-                                <input type="number" id="new-var-old-price" placeholder="81" min="0" class="w-full bg-brand-dark border border-brand-border rounded-xl px-3 py-2.5 text-xs text-gray-300 focus:outline-none focus:border-brand-purple">
+                                <input type="number" id="new-var-old-price" placeholder="0" min="0" step="any" class="w-full bg-brand-dark border border-brand-border rounded-xl px-3 py-2.5 text-xs text-gray-300 focus:outline-none focus:border-brand-purple">
                             </div>
                         </div>
                         <div>
                             <label class="block text-xs text-gray-400 mb-1">โค้ด / รหัสที่จะส่งเมื่อเลือกแพ็กเกจนี้</label>
                             <div class="flex gap-2">
                                 <input type="text" id="new-var-secret" placeholder="เช่น KEY-7DAYS-666X" class="flex-1 bg-brand-dark border border-brand-border rounded-xl px-3 py-2.5 text-xs text-emerald-400 font-mono focus:outline-none focus:border-brand-purple">
-                                <button onclick="addVariantToProduct()" class="btn-spring bg-brand-purple hover:bg-purple-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl shrink-0">
+                                <button type="button" onclick="addVariantToProduct()" class="btn-spring bg-brand-purple hover:bg-purple-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl shrink-0">
                                     + เพิ่มตัวเลือก
                                 </button>
                             </div>
@@ -1377,8 +1377,8 @@
                     <div class="space-y-1.5">
                         <h3 onclick="openProductDetail(${item.id})" class="cursor-pointer font-bold text-white text-sm sm:text-base truncate hover:text-brand-glow transition">${item.title}</h3>
                         <div class="flex items-baseline flex-wrap gap-1.5">
-                            <span class="text-[11px] text-gray-400">เริ่ม</span>
-                            <span class="text-base sm:text-lg font-extrabold text-brand-glow">฿${minPrice}</span>
+                            <span class="text-[11px] text-gray-400">${minPrice === 0 ? 'แจก' : 'เริ่ม'}</span>
+                            <span class="text-base sm:text-lg font-extrabold text-brand-glow">${minPrice === 0 ? 'ฟรี ฿0' : '฿' + minPrice}</span>
                             ${oldPrice > minPrice ? `<span class="text-xs text-gray-500 line-through">฿${oldPrice}</span>` : ''}
                             ${discountPercent > 0 ? `<span class="text-[10px] font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30 px-1.5 py-0.5 rounded-md">ลด ${discountPercent}%</span>` : ''}
                         </div>
@@ -1470,7 +1470,7 @@
                     </div>
                     <div class="flex items-baseline justify-between gap-1">
                         <div class="flex items-baseline gap-1.5">
-                            <span class="text-sm sm:text-base font-extrabold text-brand-glow">฿${v.price}</span>
+                            <span class="text-sm sm:text-base font-extrabold text-brand-glow">${v.price === 0 ? 'ฟรี (฿0)' : '฿' + v.price}</span>
                             ${v.oldPrice > v.price ? `<span class="text-[11px] text-gray-500 line-through">฿${v.oldPrice}</span>` : ''}
                         </div>
                         <span class="text-[11px] text-gray-400">เหลือ ${v.stock} ชิ้น</span>
@@ -1531,7 +1531,9 @@
             if (!currentVar) return;
 
             document.getElementById('detail-qty-val').textContent = detailQuantity;
-            document.getElementById('detail-summary-sub').textContent = `${detailQuantity} ชิ้น × ฿${currentVar.price}`;
+            document.getElementById('detail-summary-sub').textContent = currentVar.price === 0
+                ? `${detailQuantity} ชิ้น × ฟรี (฿0)`
+                : `${detailQuantity} ชิ้น × ฿${currentVar.price}`;
 
             const rawTotal = currentVar.price * detailQuantity;
             const finalTotal = rawTotal === 0 ? 0 : Math.max(1, Math.round(rawTotal * (1 - detailDiscountPercent / 100)));
@@ -1545,9 +1547,7 @@
                 oldEl.classList.add('hidden');
             }
 
-            document.getElementById('detail-total-price').textContent = `฿${finalTotal}`;
-
-            const buyBtn = document.getElementById('detail-buy-btn');
+            document.getElementById('detail-total-price').textContent = finalTotal === 0 ? 'ฟรี (฿0)' : `฿${finalTotal}`;
             if (currentVar.stock <= 0) {
                 buyBtn.disabled = true;
                 buyBtn.className = 'w-full py-3.5 px-4 rounded-xl bg-gray-800 text-gray-500 font-bold text-sm cursor-not-allowed flex items-center justify-center gap-2';
@@ -1804,13 +1804,27 @@
             const title = document.getElementById('new-item-title').value.trim();
             const imageUrlInput = document.getElementById('new-item-image').value.trim();
             const type = document.getElementById('new-item-type').value;
-            const price = parseFloat(document.getElementById('new-item-price').value);
+            const rawPrice = document.getElementById('new-item-price').value.trim();
+            const price = rawPrice === '' ? 0 : parseFloat(rawPrice);
             const oldPrice = parseFloat(document.getElementById('new-item-old-price').value) || 0;
-            const stock = parseInt(document.getElementById('new-item-stock').value);
+            const rawStock = document.getElementById('new-item-stock').value.trim();
+            const stock = rawStock === '' ? 1 : parseInt(rawStock, 10);
             const secret = document.getElementById('new-item-secret').value.trim();
 
-            if (!title || isNaN(price) || price < 0 || isNaN(stock) || stock <= 0 || !secret) {
-                showToast('กรุณากรอกชื่อสินค้า ราคา (0 ขึ้นไป) สต็อก และรหัสส่งมอบให้ครบถ้วน', 'error');
+            if (!title) {
+                showToast('กรุณากรอกชื่อสินค้า', 'error');
+                return;
+            }
+            if (isNaN(price) || price < 0) {
+                showToast('กรุณากรอกราคาเป็นตัวเลข 0 ขึ้นไป (ใส่ 0 เพื่อแจกฟรีได้)', 'error');
+                return;
+            }
+            if (isNaN(stock) || stock <= 0) {
+                showToast('กรุณากรอกจำนวนสต็อกอย่างน้อย 1 ชิ้น', 'error');
+                return;
+            }
+            if (!secret) {
+                showToast('กรุณากรอกรหัสโค้ด หรือ User:Pass ที่จะส่งมอบ', 'error');
                 return;
             }
 
@@ -1898,7 +1912,7 @@
                             <span class="text-[10px] text-purple-300">${variants.length} ตัวเลือก</span>
                         </div>
                     </td>
-                    <td class="py-2.5 px-3 text-brand-glow font-bold">฿${variants[0].price}</td>
+                    <td class="py-2.5 px-3 text-brand-glow font-bold">${variants[0].price === 0 ? 'ฟรี (฿0)' : '฿' + variants[0].price}</td>
                     <td class="py-2.5 px-3 text-gray-300">${totalStock}</td>
                     <td class="py-2.5 px-3 font-mono text-xs text-emerald-400">${variants[0].secret}</td>
                     <td class="py-2.5 px-3 text-right">
@@ -1931,15 +1945,75 @@
             listEl.innerHTML = variants.map((v, idx) => `
                 <div class="bg-brand-dark border border-brand-border rounded-xl p-3 flex items-center justify-between gap-2">
                     <div class="min-w-0">
-                        <p class="text-xs font-bold text-white truncate">${v.name} — <span class="text-brand-glow">฿${v.price}</span> <span class="text-gray-400 font-normal">(เหลือ ${v.stock})</span></p>
+                        <p class="text-xs font-bold text-white truncate">${v.name} — <span class="text-brand-glow">${v.price === 0 ? 'ฟรี (฿0)' : '฿' + v.price}</span> <span class="text-gray-400 font-normal">(เหลือ ${v.stock})</span></p>
                         <p class="text-[11px] font-mono text-emerald-400 truncate">${v.secret}</p>
                     </div>
-                    <button onclick="deleteProductVariant(${item.id}, ${idx})" class="bg-rose-500/20 hover:bg-rose-500 text-rose-400 hover:text-white p-1.5 rounded-lg shrink-0 transition" title="ลบตัวเลือกนี้">
+                    <button type="button" onclick="deleteProductVariant(${item.id}, ${idx})" class="bg-rose-500/20 hover:bg-rose-500 text-rose-400 hover:text-white p-1.5 rounded-lg shrink-0 transition" title="ลบตัวเลือกนี้">
                         <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                     </button>
                 </div>
             `).join('');
             lucide.createIcons();
+        }
+
+        async function addVariantToProduct() {
+            const selectEl = document.getElementById('admin-variant-product-select');
+            if (!selectEl || !selectEl.value) {
+                showToast('กรุณาเลือกสินค้าที่ต้องการเพิ่มตัวเลือกก่อน', 'error');
+                return;
+            }
+            const productId = Number(selectEl.value);
+            const name = document.getElementById('new-var-name').value.trim();
+            const rawPrice = document.getElementById('new-var-price').value.trim();
+            const price = rawPrice === '' ? 0 : parseFloat(rawPrice);
+            const oldPrice = parseFloat(document.getElementById('new-var-old-price').value) || 0;
+            const rawStock = document.getElementById('new-var-stock').value.trim();
+            const stock = rawStock === '' ? 1 : parseInt(rawStock, 10);
+            const secret = document.getElementById('new-var-secret').value.trim();
+
+            if (!name) {
+                showToast('กรุณากรอกชื่อตัวเลือก (เช่น 7วัน หรือ แจกฟรี)', 'error');
+                return;
+            }
+            if (isNaN(price) || price < 0) {
+                showToast('กรุณากรอกราคาเป็น 0 ขึ้นไป (ใส่ 0 เพื่อตั้งฟรีได้)', 'error');
+                return;
+            }
+            if (isNaN(stock) || stock <= 0) {
+                showToast('กรุณากรอกจำนวนสต็อกอย่างน้อย 1 ชิ้น', 'error');
+                return;
+            }
+            if (!secret) {
+                showToast('กรุณากรอกโค้ดหรือรหัสส่งมอบสำหรับตัวเลือกนี้', 'error');
+                return;
+            }
+
+            const item = shopItems.find(i => Number(i.id) === productId);
+            if (!item) {
+                showToast('ไม่พบข้อมูลสินค้านี้ กรุณาลองใหม่อีกครั้ง', 'error');
+                return;
+            }
+            if (!Array.isArray(item.variants) || item.variants.length === 0) {
+                item.variants = getProductVariants(item);
+            }
+
+            item.variants.push({ name, price, oldPrice, stock, secret });
+            item.price = Math.min(...item.variants.map(v => v.price));
+            item.stock = item.variants.reduce((sum, v) => sum + v.stock, 0);
+
+            renderShopItems(currentFilterType);
+            renderAdminProducts();
+            if (activeDetailProductId === item.id) {
+                renderProductDetailVariants();
+            }
+            await saveState(true);
+
+            document.getElementById('new-var-name').value = '';
+            document.getElementById('new-var-price').value = '';
+            document.getElementById('new-var-old-price').value = '';
+            document.getElementById('new-var-stock').value = '';
+            document.getElementById('new-var-secret').value = '';
+            showToast(`เพิ่มตัวเลือก "${name}" (${price === 0 ? 'ฟรี ฿0' : '฿' + price}) เรียบร้อยแล้ว!`, 'success');
         }
 
         async function addVariantToProduct() {
